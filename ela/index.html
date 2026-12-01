@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Armário Inteligente: para ela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* VOICE: calmo, adulto, editorial; conversa direta com ela, foco em praticidade e estilo
+   IDEA: uma revista de estilo impressa em papel off-white, com legendas numeradas
+   PICTURE: colagem de fotos de homens bem vestidos no topo; telas do provador de exemplo no meio
+   COLOUR and TYPE: sempre papel off-white, tinta oliva-escura, oliva da marca; Archivo caixa alta forte+regular, Instrument Serif itálico, Manrope
+   LAYOUT: faixas de largura total, conteúdo até 1180px, colunas que empilham abaixo de 760px */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+--bg:#f3f0e8;--bg2:#ebe7dc;--card:#fbfaf6;--ink:#2b3020;--txt:#3b402e;--mut:#6f7552;--o7:#4d553a;--line:rgba(43,48,32,.18);--deep:#2b3020;--cr:#f1ead9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;text-transform:uppercase;margin:0;line-height:1.02;text-wrap:balance;font-weight:400}
+h1 b,h2 b{font-weight:700}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:19px;font-weight:700;line-height:1.2}
+p{margin:0}
+.lead{color:var(--txt);max-width:58ch;margin-top:20px}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;color:var(--o7);line-height:1.15}
+.cap{font-size:13px;color:var(--mut);margin-top:10px}
+/* topo */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:600 15px/1 Archivo,sans-serif;letter-spacing:.2em;white-space:nowrap}
+.brand svg{width:36px;height:36px;flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto}
+.nav button{flex:none;background:none;border:0;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--txt);min-height:44px}
+.nav button:hover,.nav button:focus-visible{background:var(--line);color:var(--ink)}
+@media(max-width:760px){.nav{display:none}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--o7);outline-offset:3px}
+/* abas de público */
+.tabs{border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs .w{display:flex;gap:6px;padding-top:12px;padding-bottom:12px;overflow-x:auto}
+.tab{flex:none;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:16px;color:var(--txt)}
+.tab[aria-selected=true]{background:var(--deep);color:var(--cr);border-color:var(--deep)}
+[data-v][hidden]{display:none!important}
+/* hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,96px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,92px);line-height:.95}
+.hero .sub{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(26px,3vw,34px);color:var(--o7);margin-top:18px;line-height:1.15}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink)}
+.btn.pri{background:var(--deep);color:var(--cr);border-color:var(--deep)}
+.col{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:14px;align-items:end}
+.col figure{margin:0}.col img{width:100%;object-fit:cover}
+.col .a img{aspect-ratio:3/4}.col .b img{aspect-ratio:3/4.3}.col .c img{aspect-ratio:3/4.6}
+.col .b{margin-bottom:-28px}
+@media(max-width:760px){.hero .grid{grid-template-columns:minmax(0,1fr)}.col .b{margin-bottom:0}}
+/* blocos */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.trio figure{margin:0}
+.trio img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:560px){.trio{gap:8px}.trio .cap{font-size:12px}}
+.ls{list-style:none;padding:0;margin:0}
+.ls li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:16px 0;border-top:1px solid var(--line);color:var(--txt)}
+.ls li:last-child{border-bottom:1px solid var(--line)}
+.ls span{font-size:13px;color:var(--mut);padding-top:3px}
+.quote{font-size:clamp(30px,3.6vw,44px);margin-top:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{border-top:1px solid var(--ink);padding-top:18px}
+.steps .n{font-family:"Instrument Serif",serif;font-style:italic;font-size:44px;line-height:1;color:var(--o7)}
+.steps h3{margin:14px 0 8px}
+.steps p{color:var(--txt)}
+/* exemplo */
+.ex{background:var(--bg2)}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:860px){.screens{grid-template-columns:minmax(0,1fr)}}
+.scr{background:#fbfaf6;color:#22262c;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(43,48,32,.10)}
+.scr .tb{display:flex;align-items:center;gap:10px;background:#3b4a5e;color:#eef1f5;padding:10px 14px;font:600 13px/1 Archivo,sans-serif}
+.scr .tb i{width:8px;height:8px;border-radius:50%;background:#eef1f5;opacity:.5}
+.scr .bd{padding:16px}
+.scr h3{text-transform:none;font-size:17px;margin-bottom:10px;color:#22262c}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#eeedea}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph b{position:absolute;top:5px;left:5px;background:#fff;font:700 12px/1 Archivo,sans-serif;padding:4px 6px;border-radius:6px}
+.scr p{font-size:14.5px;line-height:1.45;color:#3a3f47;margin-top:10px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #e2e4e8}
+.row:first-child{border-top:0}
+.row .n{float:right;font:700 18px/1 Archivo,sans-serif;color:#8c4a62;margin-left:8px}
+.row strong{font-size:14.5px;display:block}
+.row small{display:block;font-size:13px;color:#5f6670;line-height:1.4;margin-top:3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:#f6e3e3;color:#a33f3f;margin-top:4px}
+.pri1{border-top:5px solid #8c4a62;padding-top:10px;margin-top:4px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+@media(max-width:760px){.tips{grid-template-columns:minmax(0,1fr)}}
+.tips div{border-top:1px solid var(--ink);padding-top:14px;color:var(--txt);font-size:16px}
+.tips b{color:var(--ink);display:block;margin-bottom:4px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:44px}
+/* o que tem */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);margin-top:44px;align-items:start}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat img{width:100%;aspect-ratio:4/5;object-fit:cover}
+/* natal */
+.natal .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:40px;align-items:start}
+@media(max-width:760px){.natal .box{grid-template-columns:minmax(0,1fr)}}
+.gift{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.gift h3{text-transform:none;font-size:21px;margin-bottom:8px}
+.gift p{color:var(--txt);font-size:16px;margin-top:8px}
+.gift .k{font-weight:600;color:var(--ink)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+@media(max-width:620px){.mini{grid-template-columns:minmax(0,1fr)}}
+.mini .it{font-size:clamp(26px,3vw,34px)}
+/* preço */
+.price{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(110px,16vw,200px);line-height:.85;color:var(--o7);margin:26px 0 6px;white-space:nowrap}
+.price small{font-size:.42em}
+.after{margin-top:14px;color:var(--txt);max-width:44ch}.after b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:44px}
+@media(max-width:620px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{margin-bottom:14px}
+.next{margin-top:48px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+@media(max-width:620px){.next{grid-template-columns:minmax(0,1fr)}}
+.next .it{font-size:clamp(26px,3vw,34px)}
+.wa{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.wa small{font-size:14px;color:var(--mut);white-space:nowrap}
+/* dúvidas */
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 Archivo,sans-serif;color:var(--o7)}
+details[open] summary::after{content:"–"}
+details p{color:var(--txt);padding:0 0 18px;max-width:62ch}
+/* rodapé */
+.foot{background:var(--deep);color:var(--cr);padding:34px 0 40px}
+.foot .a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;font:600 14px/1 Archivo,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding-bottom:22px;border-bottom:1px solid rgba(241,234,217,.3)}
+.foot .a svg{width:42px;height:42px}
+.foot .a i{width:1px;height:22px;background:rgba(241,234,217,.5)}
+.foot .a em{font-style:normal;color:#c9ccb4;font-weight:500}
+.foot .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;padding-top:20px;font:500 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9ccb4}
+@media(max-width:560px){.foot .a i{display:none}.foot .f{justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.on{opacity:1;transform:none}}
+.once{margin:14px 0 0;font:600 17px/1.35 Manrope,sans-serif;color:var(--ink)}
+.nav .swap{margin-left:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="w">
+  <button class="brand" data-go="topo" aria-label="Voltar ao início"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" fill="#2b3020"/><g transform="translate(9 8) scale(.84)"><path d="M24 21v-2.5q0-2 2.4-3.2a3.6 3.6 0 1 0-5.9-2.8" fill="none" stroke="#f1ead9" stroke-width="2.6" stroke-linecap="round"/><path d="M24 21 6.5 33.2Q4.4 35 7.2 35h33.6q2.8 0 .7-1.8Z" fill="none" stroke="#f1ead9" stroke-width="2.6" stroke-linejoin="round"/></g></svg>ARMÁRIO INTELIGENTE</button>
+  <nav class="nav" aria-label="Seções"><button data-go="como">Como funciona</button><button data-go="exemplo">Exemplo</button><button data-go="natal">Natal</button><button data-go="preco">Preço</button><button data-go="duvidas">Dúvidas</button><a class="swap" href="../ele/">Versão para ele</a></nav>
+</div></header>
+
+<main id="topo">
+<section class="hero"><div class="w grid">
+  <div>
+    <h1 style="font-size:clamp(42px,5.4vw,70px)"><b>Bem vestida</b> sem perder tempo.</h1>
+    <p class="sub">Você abre o link, escolhe o compromisso e o look está pronto.</p>
+    <p class="lead">O Armário Inteligente transforma as roupas que você já tem em looks para cada momento da sua rotina, nas cores que mais valorizam você. Menos tempo na frente do armário e mais combinações com o que já está ali.</p>
+    <div class="acts"><button class="btn pri" data-go="exemplo">Ver um exemplo de verdade</button><button class="btn" data-go="preco">Quanto custa</button></div>
+  </div>
+  <div class="col">
+    <figure class="a"><img src="img/h2.jpg" alt="Mulher de jaqueta clara, blusa off-white e saia marrom"><figcaption class="cap">(01)</figcaption></figure>
+    <figure class="b"><img src="img/h1.jpg" alt="Mulher sorrindo de camiseta marrom e bolsa de couro trançada"><figcaption class="cap">(02)</figcaption></figure>
+    <figure class="c"><img src="img/h3.jpg" alt="Mulher de blusa estampada segurando um café"><figcaption class="cap">(03)</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <div class="two">
+    <div class="rv">
+      <h2><b>Armário cheio,</b> mesma roupa</h2>
+      <p class="lead">Você sabe se vestir. O que falta é tempo para pensar em combinação nova numa manhã que já começa corrida.</p>
+      <p class="it quote">Os looks já estão no seu armário. Falta alguém montar.</p>
+    </div>
+    <ul class="ls rv">
+      <li><span>(01)</span>Dez minutos na frente do armário antes de sair.</li>
+      <li><span>(02)</span>A peça linda que nunca saiu do cabide porque não combina com nada.</li>
+      <li><span>(03)</span>As mesmas três combinações a semana inteira.</li>
+      <li><span>(04)</span>Voltar da loja com uma peça parecida com outra que já tinha.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" data-sec="como"><div class="w">
+  <h2 class="rv"><b>Como</b> funciona</h2>
+  <div class="steps rv">
+    <div><p class="n">1</p><h3>Você manda as fotos</h3><p>Uma foto de cada roupa estendida na cama sobre um lençol claro, no celular, e algumas respostas por áudio sobre a sua rotina e o seu estilo.</p></div>
+    <div><p class="n">2</p><h3>A gente analisa</h3><p>As cores que favorecem a sua pele, o seu tipo de corpo, os compromissos da sua semana e o estilo que você já tem.</p></div>
+    <div><p class="n">3</p><h3>Você recebe o link</h3><p>Um armário só seu, que abre no navegador de qualquer celular, tablet ou computador. Sem aplicativo e sem senha.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <div class="two">
+    <div class="rv">
+      <h2><b>Como tirar</b> as fotos</h2>
+      <p class="lead">Fotos boas deixam a análise mais precisa. Leva uns minutos por gaveta, com o celular na mão.</p>
+      <p class="it quote">Cama arrumada, lençol claro e luz do dia.</p>
+    </div>
+    <ul class="ls rv">
+      <li><span>(01)</span>Estenda cada peça na cama, sobre um lençol branco. Sem lençol branco, use o tecido mais claro que tiver.</li>
+      <li><span>(02)</span>Avise a cor do tecido do fundo (branco, gelo, bege). Assim a análise de cor não confunde o fundo com a peça.</li>
+      <li><span>(03)</span>Luz natural de janela, sem flash. Evite fotografar à noite com luz amarela.</li>
+      <li><span>(04)</span>Uma peça por foto, inteira e de frente, sem dobrar. Calçados de lado, o par junto. Bolsas e acessórios também valem.</li>
+      <li><span>(05)</span>Para a análise de cores: duas fotos do seu rosto com luz do dia e sem maquiagem, uma de blusa preta e outra de blusa branca.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band ex" data-sec="exemplo"><div class="w">
+  <h2 class="rv"><b>Veja um armário</b> de verdade</h2>
+  <p class="lead rv">Este é o armário inteligente da Mariana, uma cliente fictícia criada para demonstração. Cada cliente recebe um igual a este, montado com as próprias roupas. Abaixo estão quatro telas, com as notas reais.</p>
+  <div class="screens">
+    <article class="scr rv"><div class="tb"><i></i><i></i><i></i>Montar look</div><div class="bd">
+      <h3>Monte um look e veja a nota na hora</h3>
+      <div class="strip">
+        <div class="ph"><img src="demo/j04.jpg" alt="Cardigã de tricô cru" loading="lazy"><b>8,5</b></div>
+        <div class="ph"><img src="demo/c02.jpg" alt="Blusa off-white com torção" loading="lazy"><b>8,5</b></div>
+        <div class="ph"><img src="demo/p01.jpg" alt="Calça pantalona ferrugem" loading="lazy"><b>8,5</b></div>
+        <div class="ph"><img src="demo/f04.jpg" alt="Mocassim caramelo com fivela" loading="lazy"><b>9,0</b></div>
+      </div>
+      <p>Escolhe o compromisso, toca nas peças e o armário diz o que está bom e o que trocar. Sem ideia? Toca em "Sugerir um look".</p>
+    </div></article>
+    <article class="scr rv"><div class="tb"><i></i><i></i><i></i>Looks prontos</div><div class="bd">
+      <h3>Dia corrido: clochard oliva com cru</h3>
+      <p style="margin-top:0">Calça com conforto de moletom e cara de calça de tecido, regata de linho, cardigã cru e slipper. Do trabalho para a escola sem trocar nada.</p>
+      <p>São três looks prontos para cada um dos 12 compromissos dela, de reunião online a casamento à noite.</p>
+    </div></article>
+    <article class="scr rv"><div class="tb"><i></i><i></i><i></i>Armário e notas</div><div class="bd">
+      <div class="row"><div class="ph"><img src="demo/k01.jpg" alt="Suéter de tricô ferrugem" loading="lazy"></div><div><span class="n">9,0</span><strong>Suéter de tricô ferrugem</strong><small>A cor que mais favorece ela. Combina com jeans, saia xadrez e calça oliva.</small></div></div>
+      <div class="row"><div class="ph"><img src="demo/c05.jpg" alt="Camiseta azul-céu" loading="lazy"></div><div><span class="n">4,5</span><strong>Camiseta azul-céu mesclada</strong><small>Azul frio e lavado apaga a pele dela, e a malha perdeu o caimento.</small></div></div>
+      <div class="row"><div class="ph"><img src="demo/j05.jpg" alt="Poncho de crochê" loading="lazy"></div><div><span class="n">4,0</span><strong>Poncho de crochê</strong><span class="tag">desapegar</span></div></div>
+    </div></article>
+    <article class="scr rv"><div class="tb"><i></i><i></i><i></i>O que comprar</div><div class="bd">
+      <div class="pri1"><h3>Prioridade 1: casaco de lã camelo</h3>
+      <p style="margin-top:4px">No frio, a única camada quente é o cardigã. Como escolher: reto, até o meio da coxa, sem cinto para vestir rápido. Veste todos os looks de inverno dela.</p></div>
+      <p>A lista sai do que falta no armário, não de tendência, com cor, modelagem e tamanho.</p>
+    </div></article>
+  </div>
+  <div class="tips rv">
+    <div><b>Escolha o compromisso</b>A nota muda conforme o lugar, o clima e quanto você vai andar.</div>
+    <div><b>Toque em "Sugerir um look"</b>O armário testa milhares de combinações com o que você tem.</div>
+    <div><b>Vestido conta como look</b>Escolha o vestido e o calçado, e pronto.</div>
+  </div>
+  <div class="go rv"><a class="btn pri" href="https://claude.ai/artifact/WUnEffeaBeA4F7soisWPjy">Abrir o armário da Mariana</a><p class="cap" style="margin:0">Abre em outra janela e funciona no celular.</p></div>
+</div></section>
+
+<section class="band"><div class="w">
+  <h2 class="rv"><b>O que tem</b> no link</h2>
+  <div class="feat">
+    <figure class="rv" style="margin:0"><img src="img/lk.jpg" alt="Cardigã, jeans, botas e blusa organizados num look" loading="lazy"><figcaption class="cap">(04) O look montado com as suas peças</figcaption></figure>
+    <ul class="ls rv">
+      <li><span>(01)</span>Looks prontos para cada compromisso, com nota de 0 a 10.</li>
+      <li><span>(02)</span>"Sugerir um look": uma combinação pronta com o que você já tem.</li>
+      <li><span>(03)</span>O seu armário inteiro, com nota e comentário em cada peça.</li>
+      <li><span>(04)</span>A lista do que vale comprar, para não errar na loja.</li>
+      <li><span>(05)</span>O que pode sair do armário, e por quê.</li>
+      <li><span>(06)</span>As cores que mais valorizam você, para levar na próxima compra.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band natal" data-sec="natal"><div class="w">
+  <div class="mini rv"><p class="it">Um presente de Natal pra você mesma. Ou mande este link pra quem vai te presentear.</p><p class="lead" style="margin:0;max-width:38ch">E com o armário pronto, a lista de prioridades vira a sua lista de presentes: na cor e no tamanho certos.</p></div>
+</div></section>
+
+<section class="band" data-sec="preco"><div class="w">
+  <div class="two">
+    <div class="rv">
+      <h2><b>Preço de</b> lançamento</h2>
+      <p class="price"><small>R$ </small>197</p>
+      <p class="once">Pagamento único. Não é mensalidade nem assinatura.</p>
+      <p class="lead" style="margin-top:8px">Pelo Armário Inteligente completo, montado com as suas roupas.</p>
+      <p class="after">Preço de lançamento até quinta, 03/12. <b>A partir de sexta, 04/12, o valor passa para R$ 497.</b></p>
+    </div>
+    <figure class="rv" style="margin:0"><img src="img/of.jpg" alt="Camiseta listrada e jeans dobrados sobre lençol branco" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover"><figcaption class="cap">(05)</figcaption></figure>
+  </div>
+  <div class="cols rv">
+    <div><h3>Está incluso</h3><ul class="ls">
+      <li><span>(01)</span>Análise de cores e de corpo.</li>
+      <li><span>(02)</span>Armário com todas as suas peças.</li>
+      <li><span>(03)</span>Looks para os compromissos da sua rotina.</li>
+      <li><span>(04)</span>Lista do que comprar e do que desapegar.</li>
+      <li><span>(05)</span>Acesso vitalício ao link, com um pagamento só.</li>
+      <li><span>(06)</span>Um novo envio de fotos e informações depois da entrega, para ajustar o armário.</li></ul></div>
+    <div><h3>Bom saber</h3><ul class="ls">
+      <li><span>(01)</span>Você não aparece em foto: o armário mostra só as roupas.</li>
+      <li><span>(02)</span>Não é um avatar que veste a roupa: o look aparece montado com as fotos das peças.</li>
+      <li><span>(03)</span>Não vendemos roupa nem ganhamos comissão de marca.</li>
+      <li><span>(04)</span>Não precisa de medidas para começar.</li>
+      <li><span>(05)</span>Funciona em qualquer celular, tablet ou computador, de qualquer marca.</li></ul></div>
+  </div>
+  <div class="next rv"><p class="it">Quer o seu? Me chama no WhatsApp.</p>
+    <div class="wa"><a class="btn pri" href="https://wa.me/555195086604?text=Oi%21%20Vi%20o%20site%20do%20Arm%C3%A1rio%20Inteligente%20e%20quero%20saber%20mais%20sobre%20o%20meu." target="_blank" rel="noopener">Ainda tenho dúvidas</a><small>WhatsApp +55 51 9508-6604</small></div></div>
+</div></section>
+
+<section class="band" data-sec="duvidas"><div class="w two">
+  <h2 class="rv"><b>Dúvidas</b> frequentes</h2>
+  <div class="rv">
+    <details><summary>Vou ter que mudar o meu estilo?</summary><p>Não. O armário parte do que você já usa e gosta. A ideia é ter mais combinações com as suas peças, não virar outra pessoa.</p></details>
+    <details><summary>Quanto tempo leva para escolher um look?</summary><p>Um minuto. Você abre o link, escolhe o compromisso e vê três looks prontos. Ou toca em "Sugerir um look".</p></details>
+    <details><summary>Dá muito trabalho fotografar tudo?</summary><p>É uma foto por peça, no celular, mandada pelo WhatsApp. As perguntas são respondidas por áudio, quando der.</p></details>
+    <details><summary>Preciso baixar aplicativo?</summary><p>Não. É um link que abre no navegador do celular ou do computador, sem conta e sem senha.</p></details>
+    <details><summary>É mensalidade?</summary><p>Não. É um pagamento único de R$ 197, sem mensalidade e sem assinatura. Pagou uma vez, o link é para sempre.</p></details>
+    <details><summary>Por quanto tempo vale o acesso?</summary><p>Para sempre. O link é seu e não expira.</p></details>
+    <details><summary>E se eu comprar roupa nova?</summary><p>Depois da entrega, você tem direito a mais um envio de fotos e informações para ajustar o armário.</p></details>
+    <details><summary>Funciona no meu celular?</summary><p>Funciona em qualquer celular, tablet ou computador, de qualquer marca.</p></details>
+    <details><summary>Qual fundo uso nas fotos?</summary><p>A peça estendida na cama, sobre um lençol branco. Sem lençol branco, o tecido mais claro que tiver, e avise a cor dele quando mandar as fotos.</p></details>
+    <details><summary>Vocês vão mostrar foto minha?</summary><p>Não. As suas fotos servem só para a análise de cores e de corpo. No armário aparecem apenas as roupas.</p></details>
+    <details><summary>Já fiz coloração pessoal.</summary><p>Ótimo: a gente usa o seu resultado. Se nunca fez, a análise de cores sai das fotos do seu rosto com luz natural.</p></details>
+    <details><summary>Tenho muita roupa.</summary><p>Melhor ainda: o armário mostra quais peças trabalham mais, quais combinações você nunca tentou e o que pode sair para abrir espaço.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="a"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="28" fill="#f1ead9"/><g transform="translate(9 8) scale(.84)"><path d="M24 21v-2.5q0-2 2.4-3.2a3.6 3.6 0 1 0-5.9-2.8" fill="none" stroke="#2b3020" stroke-width="2.6" stroke-linecap="round"/><path d="M24 21 6.5 33.2Q4.4 35 7.2 35h33.6q2.8 0 .7-1.8Z" fill="none" stroke="#2b3020" stroke-width="2.6" stroke-linejoin="round"/></g></svg><span>Armário Inteligente</span><i></i><em>Bem vestida sem perder tempo.</em></div>
+  <div class="f"><span>O que usar</span><span>O que comprar</span><span>O que desapegar</span></div>
+  <p style="text-align:center;margin:22px 0 0"><a href="../ele/" style="color:inherit;font-weight:600">Ver a versão para ele</a> · <a href="../" style="color:inherit">Início</a></p>
+</div></footer>
+
+<script>
+{
+const els=()=>document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els().forEach(e=>e.classList.add('on'))}else{
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  els().forEach(e=>io.observe(e));setTimeout(()=>els().forEach(e=>e.classList.add('on')),2500);}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go;
+  const el=id==='topo'?document.getElementById('topo'):document.querySelector('[data-sec="'+id+'"]');
+  if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+}
+</script>
+</body>
+</html>
